@@ -9,8 +9,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23294443'/%3E%3Cpath d='m16 3 10 13-10 13L6 16Z' fill='%23e3b870'/%3E%3Cpath d='m16 8 6 8-6 8-6-8Z' fill='%239bd7dc'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-CbMh2Az9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BVGPBFf-.css">
+    <script type="module" crossorigin src="./assets/index-B0-g_Y2O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bh9wKYKw.css">
   </head>
   <body>
     <audio id="bgm" src="./audio/yohaku-tanteidan-theme.m4a" preload="none" loop></audio>
@@ -64,10 +64,35 @@
             maxlength="80"
             placeholder="空欄でランダム生成"
           /><button type="submit" class="primary" id="start">試遊をはじめる <span>→</span></button
-          ><output id="loadmsg" role="status"></output>
+          ><button type="button" class="outline craft-entry" id="open-craft">配置をクラフト</button><output id="loadmsg" role="status"></output>
           <small id="knowledge" hidden></small>
-          <small id="pad-menu" hidden>十字キーの左右で城、上下で開始階を選択。Y／△ で自由解体を切替、A／× で開始。</small>
+          <small id="pad-menu" hidden>十字キーの左右で城、上下で開始階を選択。Y／△ で自由解体を切替、A／× で開始、X／□ でクラフト。</small>
         </form>
+      </section>
+      <section id="craft" hidden aria-labelledby="craft-title">
+        <div class="craft-head">
+          <div><p id="craft-origin"></p><h2 id="craft-title">城のクラフト</h2></div>
+          <div class="craft-actions"><button class="outline" id="craft-close">編集をやめて戻る</button><button class="primary" id="craft-play">この配置で解体する <span>→</span></button></div>
+        </div>
+        <div class="craft-desk">
+          <div class="craft-plan">
+            <div class="craft-bar">
+              <div class="craft-layers" role="group" aria-label="編集する層"><button data-layer="front" aria-pressed="true">前景部材</button><button data-layer="rear" aria-pressed="false">奥壁・額</button></div>
+              <button id="craft-zoom" class="outline" aria-pressed="false">拡大</button>
+            </div>
+            <div id="craft-scroll"><canvas id="craft-board" tabindex="0" aria-label="城の配置図。矢印でカーソル移動、Enterで選択または配置、Deleteで取り外し"></canvas></div>
+            <p id="craft-msg" role="status"></p>
+            <div class="craft-key"><span><i></i>前景部材</span><span><i></i>奥壁</span><span><i></i>土台・遠景は固定</span></div>
+          </div>
+          <aside class="craft-tools" aria-label="クラフト工具">
+            <h3>部材</h3><div id="craft-palette"></div>
+            <div class="craft-selection"><h3>選択中</h3><strong id="craft-name">選択なし</strong><p id="craft-info"></p>
+              <label id="craft-anchor-row"><input id="craft-anchor" type="checkbox" /> 躯体に固定して置く</label>
+            </div>
+            <div class="craft-tool-actions"><button class="outline" id="craft-select">選択・移動</button><button class="outline" id="craft-remove" disabled>取り外す</button><button class="outline" id="craft-undo" disabled>一手戻す</button></div>
+          </aside>
+        </div>
+        <p id="craft-pad-help" hidden>十字で移動、Aで選択・配置、Yで部材、Xで固定切替。RBで層切替、RTで取り外し。Bで選択解除、もう一度Bで戻る。Menuで解体。</p>
       </section>
       <section id="play" hidden aria-label="ゲーム画面">
         <div class="playtop">
